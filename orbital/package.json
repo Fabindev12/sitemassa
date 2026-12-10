@@ -1,0 +1,8 @@
+{
+  "name": "orbital-mission-control",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node --use-env-proxy server.js" },
+  "engines": { "node": ">=22.21" }
+}
