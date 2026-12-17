@@ -238,9 +238,9 @@ function burst(lane,color,text) {
   for(let j=0;j<(motion.matches?4:18);j++) {
     let angle=Math.random()*TAU
     let v=40+Math.random()*95
-    run.particles.push({x:mid+lane*pitch,y:shipY,dx:Math.cos(angle)*v,dy:Math.sin(angle)*v,life:.32+Math.random()*.28,color})
+    run.particles.push({x:mid+lane*pitch,y:carY,dx:Math.cos(angle)*v,dy:Math.sin(angle)*v,life:.32+Math.random()*.28,color})
   }
-  if(text)run.particles.push({x:mid+lane*pitch,y:shipY-34,dx:0,dy:-48,life:.65,color,text})
+  if(text)run.particles.push({x:mid+lane*pitch,y:carY-34,dx:0,dy:-48,life:.65,color,text})
 }
 function hit(obj){
   const star=obj.kind==='star'
@@ -322,7 +322,7 @@ function tick(dt) {
 }
 function drawRow(row) {
   let p=row.z/(1.93-.93*row.z)
-  const y=horizon+(shipY-horizon)*p
+  const y=horizon+(carY-horizon)*p
   const width=pitch*(.12+.88*p)
   for(const item of row.pieces){
     if(item.gone)continue
@@ -355,12 +355,12 @@ function draw() {
   ctx.save()
   if(!menu&&run.shake>0&&!motion.matches)ctx.translate(Math.round(Math.sin(time*100)*run.shake*12),0)
   drawScene(time,distance,mix,!menu&&run.turbo>0)
-  const idle=motion.matches?0:Math.sin(time*2.75)*2
-  const size=lerp(Math.min(106,W()*.44),Math.min(72,pitch*.87),mix)
+  const idle=motion.matches ? 0 : Math.sin(time*3)*.45
+  const size=lerp(Math.min(160,W()*.66),Math.min(84,pitch*.96),mix)
   if(menu){
-    craft(mid,shipY+idle,size,0,time,false,false)
+    drawCar(mid,carY+idle,size,0,time,false,false)
   }else{
-    const x=mid+run.x*pitch
+    const x=mid+run.x*Math.min(pitch,(mid-size*.52)/2)
     if(mix===1) {
       if(run.turbo>0 && !motion.matches) {
         for(let i=1;i<=24;i++){
@@ -372,13 +372,9 @@ function draw() {
           strip(cx,cy,cx+.12*vx,cy+.12*vy,1,'#a6fcff88')
         }
       }
-      ctx.fillStyle='#0e062ca8'
-      ctx.beginPath()
-      ctx.ellipse(x,shipY+size*.37,size*.46,size*.09,0,0,TAU)
-      ctx.fill()
       for(let i=run.rows.length-1;i>=0;i--)if(!run.rows[i].passed)drawRow(run.rows[i])
     }
-    craft(x,shipY+idle*.43,size,run.bank,time,run.turbo>0,run.invincible>0)
+    drawCar(x,carY+idle*.43,size,run.bank,time,run.turbo>0,run.invincible>0)
     for(let row of run.rows)if(row.passed)drawRow(row)
     for(let f of run.particles) {
       ctx.globalAlpha=clamp(f.life*4,0,1)

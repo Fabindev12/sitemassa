@@ -104,3 +104,14 @@ dialog .link{margin-top:1.3em;font-size:clamp(10px,1.36vmin,14px)}
   dialog .primary{margin-top:12px}
   dialog .link{margin-top:14px;min-height:30px}
 }
+/* Keep the photo sharp on top of the low-resolution pixel-art track. */
+#uno, #rules img[src="uno.webp"]{image-rendering:auto}
+#uno{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:0;
+  pointer-events:none;
+  will-change:transform;
+  filter:drop-shadow(0 2px 1px #10062a99);
+}

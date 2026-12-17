@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b082a">
-  <meta name="description" content="Pilote por uma pista neon, desvie dos meteoros e colete estrelas. Um jogo de arcade do Mini Dev.">
+  <meta name="description" content="Dirija o Uno com escada numa pista neon, desvie dos meteoros e colete estrelas. Um jogo de arcade do Mini Dev.">
   <title>Nova Rush • Mini Dev</title>
-  <link rel="icon" href="ship.png">
+  <link rel="icon" href="uno.webp">
   <link rel="preload" href="arcade.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="scene.js"></script>
-  <script defer src="game.js"></script>
+  <link rel="stylesheet" href="style.css?v=uno1">
+  <script defer src="scene.js?v=uno1"></script>
+  <script defer src="game.js?v=uno1"></script>
 </head>
 <body data-mode="home">
 <main aria-label="Nova Rush">
-  <canvas aria-label="Pista espacial de cinco faixas. Use as setas esquerda e direita ou toque nos lados da tela para pilotar."></canvas>
+  <canvas aria-label="Uno com escada numa pista de cinco faixas. Use as setas esquerda e direita ou toque nos lados da tela para pilotar."></canvas>
+  <img id="uno" src="uno.webp" draggable="false" alt="Uno prata com uma escada vermelha no teto">
   <header>
     <div id="best"><img alt="" src="cup.png"><div>RECORDE<b id="record">000000</b></div></div>
     <div id="scoreboard" hidden>
@@ -47,7 +48,7 @@
   <dialog aria-labelledby="heading">
     <h2 id="heading"></h2>
     <div id="rules" hidden>
-      <p><img alt="" src="ship.png">Use ← e →, A e D ou toque no lado da tela para mudar de faixa.</p>
+      <p><img alt="" src="uno.webp">Use ← e →, A e D ou toque no lado da tela para mudar de faixa.</p>
       <p><img alt="" src="star.png">Cada estrela vale 100 pontos. Junte 10 para ativar 5 segundos de turbo!</p>
       <p><img alt="" src="rock.png">Desvie dos meteoros. No turbo, cada meteoro que você atravessa vale 50 pontos.</p>
       <p><img alt="" src="heart.png">Você tem três vidas. Para pausar, aperte P ou toque no botão de pausa.</p>

@@ -9,12 +9,13 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
 const lerp = (a, b, t) => a + (b - a) * t
 const randomizer = seed => () => ((seed = Math.imul(seed, 1664525) + 1013904223 >>> 0) / 4294967296)
 const pictures = {}
-const loaded = Promise.all(['ship', 'rock', 'star', 'heart'].map(name => {
+const car = document.getElementById('uno')
+const loaded = Promise.all(['rock', 'star', 'heart'].map(name => {
   const img = pictures[name] = new Image()
   img.src = name + '.png'
   return img.decode()
-}))
-let twinkles = [], streaks = [], pitch, mid, horizon, shipY
+}).concat(car.decode()))
+let twinkles = [], streaks = [], pitch, mid, horizon, carY
 function gradient(c, top, bottom, colors) {
   let g = c.createLinearGradient(0, top, 0, bottom)
   colors.forEach(([pos, color]) => g.addColorStop(pos, color))
@@ -255,7 +256,7 @@ function road(distance, play, turbo) {
 }
 function drawScene(time, distance, play, turbo) {
   horizon=Math.round(lerp(SKY,Math.round(.35*H),play))
-  shipY=lerp(.555,.815,play)*H
+  carY=lerp(.568,.815,play)*H
   const offset=horizon-SKY
   ctx.drawImage(sky,0,offset)
   ctx.save()
@@ -273,38 +274,30 @@ function sprite(name,x,y,w,rotation=0) {
   ctx.drawImage(img,-Math.round(w/2),-Math.round(h/2),Math.round(w),h)
   ctx.restore()
 }
-function craft(x,y,size,bank,t,boost,flash) {
-  let u=size/85
+function drawCar(x,y,size,bank,t,boost,flash) {
+  const height=size*car.naturalHeight/car.naturalWidth
+  const ground=y+height*.466
   ctx.save()
-  ctx.translate(Math.round(x),Math.round(y))
-  ctx.rotate(bank*.143)
-  ctx.scale(u*(1-.11*Math.abs(bank)),u)
-  if(flash)ctx.globalAlpha=.45+.35*Math.sin(t*40)
-  for(let i=-1; i<=1; i++){
-    let ex=i*17,ey=i?19:24
-    let len=(i?11:16)*(boost?2.4:1)+Math.round(Math.sin(t*44+i)*2)
-    glow(ctx,ex,ey+5,16,boost?'#ff9d40e0':'#199dffe0')
-    for(let j=0;j<len;j++){
-      let r=Math.ceil((1-j/len)*5)
-      ctx.fillStyle=boost?'#ff4d2d':'#4153ff'
-      ctx.fillRect(ex-r,ey+j,r*2+1,1)
-      if(r>1){
-        ctx.fillStyle=boost?'#ffb823':'#22eaff'
-        ctx.fillRect(ex-r+1,ey+j,r*2-1,1)
-      }
-      if(r>3) {
-        ctx.fillStyle='#fff'
-        ctx.fillRect(ex-2,ey+j,5,1)
-      }
-    }
-  }
-  ctx.drawImage(pictures.ship,-42,-27)
+  ctx.translate(x,ground)
+  ctx.scale(size/100,size/100)
+  ctx.fillStyle='#08041bc9'
+  ctx.beginPath()
+  ctx.ellipse(-2,-1,49,6,0,0,TAU)
+  ctx.fill()
+  ctx.scale(1,.16)
+  glow(ctx,0,7,55,boost?'#00ffffef':'#bc48ffac')
+  ctx.restore()
   if(boost||flash){
     ctx.strokeStyle=boost?'#93ffff':'#ffd4fd'
     ctx.lineWidth=1.5
     ctx.beginPath()
-    ctx.arc(0,3,46+Math.sin(t*9)*1.5,0,TAU)
+    ctx.ellipse(x,y,size*.56,size*.44,0,0,TAU)
     ctx.stroke()
   }
-  ctx.restore()
+  // Match the camera shake and steering without lowering the photo resolution.
+  const dx=(x+ctx.getTransform().e-mid)*100/size
+  const dy=(y-H/2)*100/height
+  car.style.width=(size/W()*100)+'%'
+  car.style.transform='translate('+(dx-50)+'%,'+(dy-50)+'%) rotate('+(bank*3)+'deg)'
+  car.style.opacity=flash ? .60+.28*Math.sin(t*40) : 1
 }
