@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b082a">
+  <meta name="description" content="Pilote por uma pista neon, desvie dos meteoros e colete estrelas. Um jogo de arcade do Mini Dev.">
+  <title>Nova Rush • Mini Dev</title>
+  <link rel="icon" href="ship.png">
+  <link rel="preload" href="arcade.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scene.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body data-mode="home">
+<main aria-label="Nova Rush">
+  <canvas aria-label="Pista espacial de cinco faixas. Use as setas esquerda e direita ou toque nos lados da tela para pilotar."></canvas>
+  <header>
+    <div id="best"><img alt="" src="cup.png"><div>RECORDE<b id="record">000000</b></div></div>
+    <div id="scoreboard" hidden>
+      <div id="score">000000</div>
+      <div id="lives" aria-label="3 vidas"><img alt="" src="heart.png"><img alt="" src="heart.png"><img alt="" src="heart.png"></div>
+    </div>
+    <div id="power" hidden><div><img src="star.png" alt="Estrelas"><span id="powerText">0/10</span></div><div id="meter"><i></i></div></div>
+    <div class="options">
+      <button id="audio" class="icon" aria-label="Desligar som" title="Desligar som (M)">
+        <svg viewBox="0 0 24 24"><path d="M2 9h4V7h2V5h2V3h3v18h-3v-2H8v-2H6v-2H2z"/><path class="on" d="M15 8h2v2h2v4h-2v2h-2v-2h2v-4h-2zM18 4h2v2h2v3h1v6h-1v3h-2v2h-2v-2h2v-3h1V9h-1V6h-2z"/><path class="off" d="M15 8h2v2h2v2h-2v-2h-2zm4 4v-2h2V8h2v2h-2v2zm0 0h2v2h2v2h-2v-2h-2zm0 0v2h-2v2h-2v-2h2v-2z"/></svg>
+      </button>
+      <button id="full" class="icon" aria-label="Tela cheia" title="Tela cheia (F)">
+        <svg viewBox="0 0 24 24"><path class="on" d="M2 2h8v3H5v5H2zm12 0h8v8h-3V5h-5zm8 12v8h-8v-3h5v-5zM2 14h3v5h5v3H2z"/><path class="off" d="M2 7h5V2h3v8H2zm12-5h3v5h5v3h-8zm8 12v3h-5v5h-3v-8zM2 14h8v8H7v-5H2z"/></svg>
+      </button>
+      <button id="pause" hidden class="icon" aria-label="Pausar" title="Pausar (P)"><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg></button>
+    </div>
+  </header>
+  <section id="home">
+    <div id="branding">
+      <div id="by">MINI DEV ARCADE</div>
+      <h1><img src="logo.png" alt="Nova Rush"></h1>
+    </div>
+    <div class="menu">
+      <button class="primary" id="start"><svg viewBox="0 0 14 16"><path d="M1 0h3v2h3v2h3v2h3v4h-3v2H7v2H4v2H1z"/></svg>JOGAR</button>
+      <button id="help" class="link"><svg viewBox="0 0 24 16"><path fill-rule="evenodd" d="M4 0h16v2h2v4h2v8h-2v2h-4v-2h-2v-2H8v2H6v2H2v-2H0V6h2V2h2zm2 3v2H4v2h2v2h2V7h2V5H8V3zm9 4v2h2V7zm3-3v2h2V4z"/></svg>COMO JOGAR</button>
+    </div>
+  </section>
+  <div id="steer" hidden><button aria-label="Esquerda" id="left"><svg viewBox="0 0 14 16"><path d="M1 0h3v2h3v2h3v2h3v4h-3v2H7v2H4v2H1z"/></svg></button><button aria-label="Direita" id="right"><svg viewBox="0 0 14 16"><path d="M1 0h3v2h3v2h3v2h3v4h-3v2H7v2H4v2H1z"/></svg></button></div>
+  <div id="toast" role="status"></div>
+  <dialog aria-labelledby="heading">
+    <h2 id="heading"></h2>
+    <div id="rules" hidden>
+      <p><img alt="" src="ship.png">Use ← e →, A e D ou toque no lado da tela para mudar de faixa.</p>
+      <p><img alt="" src="star.png">Cada estrela vale 100 pontos. Junte 10 para ativar 5 segundos de turbo!</p>
+      <p><img alt="" src="rock.png">Desvie dos meteoros. No turbo, cada meteoro que você atravessa vale 50 pontos.</p>
+      <p><img alt="" src="heart.png">Você tem três vidas. Para pausar, aperte P ou toque no botão de pausa.</p>
+    </div>
+    <div id="result" hidden>
+      <strong id="points"></strong>
+      <div id="stats"></div>
+      <div id="high"></div>
+    </div>
+    <button id="action" class="primary"></button>
+    <button id="back" class="link">VOLTAR AO MENU</button>
+  </dialog>
+</main>
+</body>
+</html>
