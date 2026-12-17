@@ -74,7 +74,7 @@ def ligar():
     if not mudo and hasattr(win, 'AudioContext'):
         if audio is None:
             audio = win.AudioContext.new()
-            win.fetch("ktchau.wav").then(lambda resposta: resposta.arrayBuffer()).then(carregar)
+            win.fetch("ktchau.wav?v=original").then(lambda resposta: resposta.arrayBuffer()).then(carregar)
         audio.resume()
 
 
