@@ -115,3 +115,15 @@ dialog .link{margin-top:1.3em;font-size:clamp(10px,1.36vmin,14px)}
   will-change:transform;
   filter:drop-shadow(0 2px 1px #10062a99);
 }
+#street{
+  position:absolute;inset:0;
+  background:#494750 url(rua.webp) center bottom/cover no-repeat;
+  transform-origin:center bottom;
+}
+@media(min-aspect-ratio:16/9){#street{background-size:100% 100%}}
+main{overflow:hidden}
+main::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0704229c,transparent 17%);z-index:1}
+#by,.link{text-shadow:0 2px 2px #100620,0 0 6px #100620,0 0 12px #100620}
+#by{color:#fff}
+#scoreboard,#best,#power{filter:drop-shadow(0 1px 3px #120b29)}
+#home{background:linear-gradient(transparent 69%,#0b082a99)}

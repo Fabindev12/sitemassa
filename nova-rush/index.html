@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b082a">
-  <meta name="description" content="Dirija o Uno com escada numa pista neon, desvie dos meteoros e colete estrelas. Um jogo de arcade do Mini Dev.">
+  <meta name="description" content="Dirija o Uno com escada na ladeira do bairro, desvie dos meteoros e colete estrelas. Um jogo de arcade do Mini Dev.">
   <title>Nova Rush • Mini Dev</title>
   <link rel="icon" href="uno.webp">
   <link rel="preload" href="arcade.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=uno1">
-  <script defer src="scene.js?v=uno1"></script>
-  <script defer src="game.js?v=uno1"></script>
+  <link rel="stylesheet" href="style.css?v=rua1">
+  <script defer src="scene.js?v=rua1"></script>
+  <script defer src="game.js?v=rua1"></script>
 </head>
 <body data-mode="home">
 <main aria-label="Nova Rush">
-  <canvas aria-label="Uno com escada numa pista de cinco faixas. Use as setas esquerda e direita ou toque nos lados da tela para pilotar."></canvas>
+  <div id="street" aria-hidden="true"></div>
+  <canvas aria-label="Uno com escada na rua de cinco faixas. Use as setas esquerda e direita ou toque nos lados da tela para pilotar."></canvas>
   <img id="uno" src="uno.webp" draggable="false" alt="Uno prata com uma escada vermelha no teto">
   <header>
     <div id="best"><img alt="" src="cup.png"><div>RECORDE<b id="record">000000</b></div></div>
