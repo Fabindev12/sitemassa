@@ -15,6 +15,40 @@ modo = 'home'
 audio = None
 segurando = None
 reduzir = win.matchMedia('(prefers-reduced-motion: reduce)').matches
+# Carrega uma vez e reutiliza o áudio em todas as coletas.
+grito = None
+tocando = None
+
+
+def receber(buffer):
+    global grito
+    grito = buffer
+
+
+def carregar(dados):
+    audio.decodeAudioData(dados, receber)
+
+
+def ktchau(ritmo):
+    global tocando
+    if mudo or audio is None:
+        return
+    if grito is None:
+        nota(660, .14, .045, 0, 'square')
+        return
+    if tocando is not None:
+        tocando.stop()
+    tocando = audio.createBufferSource()
+    tocando.buffer = grito
+    # O grito acompanha a velocidade para terminar antes do próximo galão.
+    tocando.playbackRate.value = max(1, grito.duration / (1.0 - .47 * ritmo))
+    volume = audio.createGain()
+    volume.gain.value = .62
+    tocando.connect(volume)
+    volume.connect(audio.destination)
+    tocando.start()
+
+
 
 
 def ler(chave, padrao):
@@ -40,6 +74,7 @@ def ligar():
     if not mudo and hasattr(win, 'AudioContext'):
         if audio is None:
             audio = win.AudioContext.new()
+            win.fetch("ktchau.wav").then(lambda resposta: resposta.arrayBuffer()).then(carregar)
         audio.resume()
 
 
@@ -70,6 +105,8 @@ def som(evento=None):
     global mudo
     if evento is not None:
         mudo = not mudo
+        if mudo and tocando is not None:
+            tocando.stop()
         salvar('mute', str(mudo).lower())
         ligar()
         nota(520)
@@ -129,8 +166,7 @@ class Partida:
             if premio:
                 self.galoes += 1
                 self.pontos += 100
-                nota(660, .14, .045, 0, 'square')
-                nota(990, .2, .035, .08, 'square')
+                ktchau(min(1, self.tempo / 105))
                 if self.galoes % 10 == 0:
                     self.turbo = 5
                     self.protecao = 0
