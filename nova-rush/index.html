@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b082a">
-  <meta name="description" content="Dirija o Uno com escada na ladeira do bairro, desvie dos meteoros e colete estrelas. Um jogo de arcade do Mini Dev.">
+  <meta name="description" content="Dirija o Uno com escada na ladeira do bairro, desvie dos pneus e colete galões de gasolina. Um jogo de arcade do Mini Dev.">
   <title>Nova Rush • Mini Dev</title>
   <link rel="icon" href="uno.webp">
   <link rel="preload" href="arcade.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=rua1">
-  <script defer src="scene.js?v=rua1"></script>
-  <script defer src="game.js?v=rua1"></script>
+  <link rel="stylesheet" href="style.css?v=posto1">
+  <script src="brython.min.js" defer></script>
+  <script type="text/python" src="jogo.py"></script>
 </head>
-<body data-mode="home">
+<body onload="brython()" data-mode="home">
 <main aria-label="Nova Rush">
   <div id="street" aria-hidden="true"></div>
   <canvas aria-label="Uno com escada na rua de cinco faixas. Use as setas esquerda e direita ou toque nos lados da tela para pilotar."></canvas>
@@ -23,7 +23,7 @@
       <div id="score">000000</div>
       <div id="lives" aria-label="3 vidas"><img alt="" src="heart.png"><img alt="" src="heart.png"><img alt="" src="heart.png"></div>
     </div>
-    <div id="power" hidden><div><img src="star.png" alt="Estrelas"><span id="powerText">0/10</span></div><div id="meter"><i></i></div></div>
+    <div id="power" hidden><div><img src="galao.png" alt="Galões"><span id="powerText">0/10</span></div><div id="meter"><i></i></div></div>
     <div class="options">
       <button id="audio" class="icon" aria-label="Desligar som" title="Desligar som (M)">
         <svg viewBox="0 0 24 24"><path d="M2 9h4V7h2V5h2V3h3v18h-3v-2H8v-2H6v-2H2z"/><path class="on" d="M15 8h2v2h2v4h-2v2h-2v-2h2v-4h-2zM18 4h2v2h2v3h1v6h-1v3h-2v2h-2v-2h2v-3h1V9h-1V6h-2z"/><path class="off" d="M15 8h2v2h2v2h-2v-2h-2zm4 4v-2h2V8h2v2h-2v2zm0 0h2v2h2v2h-2v-2h-2zm0 0v2h-2v2h-2v-2h2v-2z"/></svg>
@@ -50,8 +50,8 @@
     <h2 id="heading"></h2>
     <div id="rules" hidden>
       <p><img alt="" src="uno.webp">Use ← e →, A e D ou toque no lado da tela para mudar de faixa.</p>
-      <p><img alt="" src="star.png">Cada estrela vale 100 pontos. Junte 10 para ativar 5 segundos de turbo!</p>
-      <p><img alt="" src="rock.png">Desvie dos meteoros. No turbo, cada meteoro que você atravessa vale 50 pontos.</p>
+      <p><img alt="" src="galao.png">Cada galão vale 100 pontos. Junte 10 para ativar 5 segundos de turbo!</p>
+      <p><img alt="" src="pneu.png">Desvie dos pneus. No turbo, cada pneu que você atravessa vale 50 pontos.</p>
       <p><img alt="" src="heart.png">Você tem três vidas. Para pausar, aperte P ou toque no botão de pausa.</p>
     </div>
     <div id="result" hidden>

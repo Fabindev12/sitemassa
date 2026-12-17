@@ -127,3 +127,4 @@ main::after{content:"";position:absolute;inset:0;pointer-events:none;background:
 #by{color:#fff}
 #scoreboard,#best,#power{filter:drop-shadow(0 1px 3px #120b29)}
 #home{background:linear-gradient(transparent 69%,#0b082a99)}
+#power img,#rules img{image-rendering:auto} #power img{width:1.22em}
