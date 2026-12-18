@@ -1,4 +1,4 @@
-"""Nova Rush • Mini Dev. Executado no navegador pelo Brython."""
+"""Uno Macquemm • Mini Dev. Executado no navegador pelo Brython."""
 from browser import document as doc, window as win
 
 canvas = doc.select_one('canvas')
