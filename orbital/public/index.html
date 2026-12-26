@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0d10">
+  <title>Orbital — Radar de lançamentos</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="shell top-inner">
+    <a href="#" class="brand" aria-label="Orbital, início">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="9" stroke="currentColor" stroke-width="1.8"/><ellipse cx="16" cy="16" rx="15" ry="5" transform="rotate(-39 16 16)" stroke="currentColor" stroke-width="1.8"/><circle cx="23" cy="7" r="2" fill="currentColor"/></svg>
+      ORBITAL<span>.</span>
+    </a>
+    <nav aria-label="Navegação"><a href="#radar" class="nav-active">Radar de lançamentos</a><a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener">Fonte dos dados ↗</a></nav>
+    <div class="connection" id="connection"><i></i> CONECTANDO</div>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-content">
+      <p class="eyebrow"><span></span> CONTROLE DE MISSÃO</p>
+      <h1 id="title">O PRÓXIMO<br><em>LANÇAMENTO.</em></h1>
+      <p class="lede">Acompanhe a agenda espacial em tempo real e descubra quais missões estão prestes a decolar.</p>
+      <a class="primary" href="#radar">Explorar lançamentos <span aria-hidden="true">↓</span></a>
+    </div>
+    <aside class="countdown" aria-label="Próxima missão com horário">
+      <p class="eyebrow"><span></span> CONTAGEM REGRESSIVA</p>
+      <h2 id="next-name">Buscando missão…</h2>
+      <p id="next-info"></p>
+      <div class="digits" id="digits">
+        <div><b>--</b><small>DIAS</small></div><div><b>--</b><small>HORAS</small></div><div><b>--</b><small>MIN</small></div><div><b>--</b><small>SEG</small></div>
+      </div>
+      <button id="next-detail" class="text-button" hidden>Ver missão <span aria-hidden="true">↗</span></button>
+    </aside>
+    <span class="credit">FALCON 9 · VIA THE SPACE DEVS</span>
+  </section>
+
+  <section id="radar" class="radar" aria-labelledby="radar-title">
+    <div class="section-heading">
+      <div><p class="eyebrow"><span></span> AGENDA ESPACIAL</p><h2 id="radar-title">RADAR DE LANÇAMENTOS</h2></div>
+      <p id="result-count" aria-live="polite"></p>
+    </div>
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <input id="search" type="search" aria-label="Buscar missão, foguete ou local" placeholder="Buscar missão, foguete ou local…">
+      </label>
+      <label class="filter"><span>Agência</span><select id="agency" aria-label="Filtrar por agência"><option value="">Todas as agências</option></select></label>
+    </div>
+    <p class="notice" id="notice" role="status">Buscando lançamentos…</p>
+    <div class="grid" id="missions"></div>
+    <button class="more" id="more" hidden>Carregar mais missões <span aria-hidden="true">↓</span></button>
+  </section>
+</main>
+<footer class="shell footer"><span class="brand">ORBITAL<span>.</span></span><span>Dados de lançamento por <a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener">The Space Devs ↗</a></span><time id="updated"></time></footer>
+
+<dialog id="detail" aria-labelledby="detail-name">
+  <form method="dialog"><button class="close" aria-label="Fechar detalhes">×</button></form>
+  <img id="detail-image" alt="">
+  <div class="detail-body">
+    <p class="eyebrow"><span></span> DETALHES DA MISSÃO</p>
+    <h2 id="detail-name"></h2>
+    <p id="detail-summary"></p>
+    <dl id="detail-facts"></dl>
+  </div>
+</dialog>
+</body>
+</html>
